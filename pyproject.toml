@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simexsir-reproducibility"
+version = "0.1.0"
+description = "Scripts reproducing the figures and tables of the SIMEXSIR manuscript"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "simexsir==0.1.0",
+    "numpy==1.24.4",
+    "scipy==1.10.1",
+    "pandas==1.5.3",
+    "matplotlib==3.6.3",
+    "scikit-learn==1.2.2",
+    "patsy==1.0.1",
+    "statsmodels==0.14.5",
+]
+
+[tool.setuptools.packages.find]
+include = ["repro*"]

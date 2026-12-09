@@ -1,0 +1,45 @@
+{
+  "generator_revision": "2026-10-31-condition300-floor01",
+  "schema": 1,
+  "design": "2026-10-29-manuscript-simulation-design:D33",
+  "p": 10,
+  "regularization_floor_fraction": 0.01,
+  "response_snr": 10,
+  "reference_n": 1000000,
+  "n": 2000,
+  "slices": 10,
+  "replications": 400,
+  "pseudo_samples": 100,
+  "calibration_sizes": [50, 250, 1000],
+  "sir_n": [200, 500, 1000, 2000, 5000, 10000],
+  "rho": [0, 0.1, 0.25, 0.5, 1, 1.5, 2.5],
+  "tau": [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5],
+  "degrees": [1, 2, 3],
+  "seed_base": 20261029,
+  "replications_per_task": 100,
+  "models": {
+    "main": {"d": 1, "r": 1, "signal": "sin(5*z1)+z1**3"},
+    "linear": {"d": 1, "r": 1, "signal": "z1"},
+    "symmetric": {"d": 1, "r": 0, "signal": "z1**2"},
+    "partial2": {"d": 2, "r": 1, "signal": "z1+z2**2"},
+    "full2": {"d": 2, "r": 2, "signal": "z1+z2+z2**2"},
+    "full3": {"d": 3, "r": 3, "signal": "z1+z2+z2**2+z3**3"},
+    "folded": {"d": 1, "r": 1, "signal": "abs(z1)+0.3*z1"}
+  },
+  "predictor_covariances": ["isotropic", "diagonal", "condition300"],
+  "geometries": {
+    "invariance": {"sx": "isotropic", "coupling": 0, "error_ratio": 0.1},
+    "weak_rotation": {"sx": "diagonal", "coupling": 0, "error_ratio": 0.1},
+    "strong_rotation": {"sx": "diagonal", "coupling": 0.8, "error_ratio": 0.1},
+    "larger_error": {"sx": "diagonal", "coupling": 0.8, "error_ratio": 0.3},
+    "poor_conditioning": {"sx": "condition300", "coupling": 0.8, "error_ratio": 0.1}
+  },
+  "comparison_rows": [
+    {"scenario": "invariance", "geometry": "invariance", "m": 250},
+    {"scenario": "weak_rotation", "geometry": "weak_rotation", "m": 250},
+    {"scenario": "strong_rotation", "geometry": "strong_rotation", "m": 250},
+    {"scenario": "larger_error", "geometry": "larger_error", "m": 250},
+    {"scenario": "limited_calibration", "geometry": "strong_rotation", "m": 50},
+    {"scenario": "poor_conditioning", "geometry": "poor_conditioning", "m": 250}
+  ]
+}
