@@ -88,4 +88,4 @@ The final figure layouts of the manuscript were assembled by hand; the PNG files
 - The normalized counts of every cell sum to one constant, so the fit works in the 212-dimensional frame orthogonal to that direction, and the projector is mapped back to the 213 gene coordinates for the importance.
 - `05_fit.py` uses `simexsir.sir_moments`, `simexsir.sir_from_moments`, and `simexsir.extrapolate_projectors` and writes its own loop over the replicates, because each pseudo-sample is centered within each embryo as the observed data are, while `simexsir.simulation_path` centers pseudo-errors over all rows.
 - A known-answer check in `05_fit.py` runs the loop on one embryo, where the two centerings coincide, and it reproduces `simexsir.simulation_path` to $7\times10^{-15}$.
-- The pseudo-errors are drawn gene by gene, $U_{ig}=\sqrt{r_g}\,Z_{ig}$ with standard Gaussian $Z$, from the seed sequence (20261123, 0, 8, 2, 1), which gives the draws behind the manuscript results.
+- The pseudo-errors are drawn gene by gene, $U_{ig}=\sqrt{r_g}\ Z_{ig}$ with standard Gaussian $Z$, from the seed sequence (20261123, 0, 8, 2, 1), which gives the draws behind the manuscript results.

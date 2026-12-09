@@ -47,7 +47,7 @@ Intermediate arrays and CSV summaries go to `outputs/nhanes/intermediate/`, and 
 - `03_fit.py` uses ten quantile slices of the age residual and $d=1$ in every fit.
   References average the SIR projectors of all $\binom{6}{k}$ window subsets for $k=1$ (naive), 2, 3, 6.
   $\widehat\Sigma_U$ is the pooled within-participant covariance with denominator $5n$.
-  SIMEXSIR runs separately for each window on the grid $\tau\in\{0,0.5,1,1.5,2\}$ with 100 Gaussian pseudo-error draws reused across the grid, seeded by child $j$ of `SeedSequence([20261031, 1])`; each path is extrapolated quadratically to $\tau=-1/2,-2/3,-5/6,-1$, and the six window directions are combined by averaging their projectors.
+  SIMEXSIR runs separately for each window on the grid $\tau\in\lbrace 0,0.5,1,1.5,2\rbrace$ with 100 Gaussian pseudo-error draws reused across the grid, seeded by child $j$ of `SeedSequence([20261031, 1])`; each path is extrapolated quadratically to $\tau=-1/2,-2/3,-5/6,-1$, and the six window directions are combined by averaging their projectors.
   Plug-in and adjusted-surrogate SIR subtract $\Delta=\widehat\Sigma_U$ for the full correction and $\Delta_k=(1-1/k)\widehat\Sigma_U$ for the comparison with the $k$-window reference, with the same projector averaging.
 - `04_interpret.py` orients $\widehat b_6$ so its score is positively correlated with age and aligns all directions to it; scores use the six-window mean predictors.
   The age regressions use an intercept, sex, height, and BMI in every model; the splines are centered natural cubic splines (`patsy` `cr`, 4 df, quartile knots, observed boundaries).

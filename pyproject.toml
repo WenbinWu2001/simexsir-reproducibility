@@ -9,7 +9,7 @@ description = "Scripts reproducing the figures and tables of the SIMEXSIR manusc
 license = {text = "MIT"}
 requires-python = ">=3.10"
 dependencies = [
-    "simexsir==0.1.0",
+    "simexsir @ git+https://github.com/WenbinWu2001/simexsir-package@v0.1.0",
     "numpy==1.24.4",
     "scipy==1.10.1",
     "pandas==1.5.3",

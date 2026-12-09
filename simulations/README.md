@@ -87,12 +87,12 @@ Stage 3 prints a warning for every reduced cell, and stage 5 for every table tha
 ## Design
 
 `config.json` is an unchanged copy of the frozen configuration of the manuscript analysis, and all scientific settings follow it.
-Predictors have dimension $p=10$, the predictor covariances have trace 90, and the measurement error is $U\sim N_{10}(0,\Sigma_U)$ with $\Sigma_U=9r_U\{I_{10}+\xi(qe_{10}^\top+e_{10}q^\top)\}$.
+Predictors have dimension $p=10$, the predictor covariances have trace 90, and the measurement error is $U\sim N_{10}(0,\Sigma_U)$ with $\Sigma_U=9r_U\lbrace I_{10}+\xi(qe_{10}^\top+e_{10}q^\top)\rbrace$.
 The response noise variance is one tenth of the Monte Carlo signal variance from the reference sample, so the response signal-to-noise ratio is 10.
 The nine decile cutpoints of the reference responses define $H=10$ slices that stay fixed across sample sizes, error levels, and replications.
-The SIR experiment uses $n\in\{200,500,1000,2000,5000,10000\}$ and $\rho\in\{0,0.1,0.25,0.5,1,1.5,2.5\}$ with nested sample prefixes.
-SIMEXSIR uses $n=2000$, $R=100$ pseudo-samples, the grid $\tau\in\{0,0.25,\ldots,1.5\}$, and linear, quadratic, and cubic extrapolation of the same averaged projector path.
-The error covariance is either known or estimated from $m\in\{50,250,1000\}$ nested calibration pairs, and the regularized plug-in floors eigenvalues at $0.01\lambda_{\max}(\widehat\Sigma_W)$.
+The SIR experiment uses $n\in\lbrace 200,500,1000,2000,5000,10000\rbrace$ and $\rho\in\lbrace 0,0.1,0.25,0.5,1,1.5,2.5\rbrace$ with nested sample prefixes.
+SIMEXSIR uses $n=2000$, $R=100$ pseudo-samples, the grid $\tau\in\lbrace 0,0.25,\ldots,1.5\rbrace$, and linear, quadratic, and cubic extrapolation of the same averaged projector path.
+The error covariance is either known or estimated from $m\in\lbrace 50,250,1000\rbrace$ nested calibration pairs, and the regularized plug-in floors eigenvalues at $0.01\lambda_{\max}(\widehat\Sigma_W)$.
 Each cell has 400 replications, and every summary is a mean over replications with Monte Carlo standard error $s/\sqrt{k}$ over the $k$ defined fits.
 
 Within a replication, all methods share the data, the slices, and the supplied error covariance.

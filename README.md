@@ -16,10 +16,10 @@ The code was run with Python 3.10 and the pinned versions in `pyproject.toml` an
 ```bash
 conda env create -f environment.yml
 conda activate simexsir-repro
-pip install /path/to/simexsir        # the simexsir package, version 0.1.0
 pip install -e .
 ```
 
+`pip install -e .` also installs the `simexsir` package, version 0.1.0, from [its repository](https://github.com/WenbinWu2001/simexsir-package).
 The spatial transcriptomics export step also needs R (tested with 4.5.3) and its `Matrix` package; no other R package is used.
 
 ## Layout
